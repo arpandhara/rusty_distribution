@@ -8,7 +8,7 @@ Official download website for **Rusty**, a distributed version control system wr
 package.json
 backend/
   index.js
-  downloads/              # Place rusty.exe and rusty-linux-x86_64.tar.gz here
+  installers.js           # Verified GitHub Actions downloads
 frontend/
   index.html
   vite.config.js          # Proxies /api and /download to localhost:5000
@@ -45,23 +45,11 @@ frontend/
    ```
    The server listens on `http://localhost:5000` (or the `PORT` environment variable) and serves `frontend/dist`.
 
-## Adding Download Files
+## Installer downloads
 
-Place the release binaries directly in `backend/downloads/`:
+Use Node.js 20+ and run the Express backend. The website checks the latest published GitHub Release in `DeepArnav1102/rusty` every ten minutes on demand. `/download/windows`, `/download/linux`, `/download/macos` (Apple Silicon) and `/download/macos-intel` redirect to the corresponding installer assets. `/api/downloads` reports filenames, versions, sizes and SHA-256 digests.
 
-- Windows: `backend/downloads/rusty.exe`
-- Linux x86-64: `backend/downloads/rusty-linux-x86_64.tar.gz`
-
-The server reads each file's real size and SHA-256 digest automatically for `GET /api/downloads`, and serves them as attachments via `GET /download/windows` and `GET /download/linux`.
-
-If neither a local file nor a redirect URL is configured, `available` is `false` and the download button displays **Coming soon** (disabled).
-
-### Optional External Redirects
-
-You can redirect either platform to an external URL using environment variables:
-
-- `WINDOWS_URL` — redirects `GET /download/windows` to this URL (`sizeBytes` and `sha256` become `null` and are hidden in the UI).
-- `LINUX_URL` — redirects `GET /download/linux` to this URL (`sizeBytes` and `sha256` become `null` and are hidden in the UI).
+No token is required for public releases. An optional server-only `GITHUB_TOKEN` with Contents read access increases the API rate limit. Before the first release, the backend can serve the previous verified build from run 53018772850 via nightly.link or a token with Actions read access. New testing builds never replace published releases. The last complete release stays cached during transient failures.
 
 ## Adding Logo Assets
 

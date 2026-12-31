@@ -1,7 +1,6 @@
 import path from 'node:path';
 import fs from 'node:fs';
-import fsp from 'node:fs/promises';
-import crypto from 'node:crypto';
+import { installers } from './installers.js';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 
@@ -9,7 +8,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 5000;
-const DOWNLOADS_DIR = path.join(__dirname, 'downloads');
 const FRONTEND_DIST_DIR = path.resolve(__dirname, '../frontend/dist');
 
 function formatTimestamp(date = new Date()) {
@@ -33,110 +31,6 @@ const logger = {
   },
 };
 
-const PLATFORMS = Object.freeze({
-  windows: Object.freeze({
-    fileName: 'rusty.exe',
-    envVar: 'WINDOWS_URL',
-    contentType: 'application/octet-stream',
-  }),
-  linux: Object.freeze({
-    fileName: 'rusty-linux-x86_64.tar.gz',
-    envVar: 'LINUX_URL',
-    contentType: 'application/gzip',
-  }),
-});
-
-const fileMetaCache = new Map();
-
-function getExternalUrl(envVar) {
-  const raw = process.env[envVar];
-  if (typeof raw !== 'string') return null;
-  const trimmed = raw.trim();
-  if (!trimmed) return null;
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-      return parsed.toString();
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function computeSha256(filePath) {
-  return new Promise((resolve, reject) => {
-    const hash = crypto.createHash('sha256');
-    const stream = fs.createReadStream(filePath);
-    stream.on('data', (chunk) => hash.update(chunk));
-    stream.on('end', () => resolve(hash.digest('hex')));
-    stream.on('error', reject);
-  });
-}
-
-async function getPlatformInfo(key) {
-  const spec = PLATFORMS[key];
-  const externalUrl = getExternalUrl(spec.envVar);
-
-  if (externalUrl) {
-    return {
-      available: true,
-      fileName: spec.fileName,
-      sizeBytes: null,
-      sha256: null,
-      url: `/download/${key}`,
-    };
-  }
-
-  const filePath = path.join(DOWNLOADS_DIR, spec.fileName);
-
-  try {
-    const stats = await fsp.stat(filePath);
-    if (!stats.isFile()) {
-      return {
-        available: false,
-        fileName: spec.fileName,
-        sizeBytes: null,
-        sha256: null,
-        url: null,
-      };
-    }
-
-    const cached = fileMetaCache.get(key);
-    let sha256;
-    if (cached && cached.mtimeMs === stats.mtimeMs && cached.size === stats.size) {
-      sha256 = cached.sha256;
-    } else {
-      sha256 = await computeSha256(filePath);
-      fileMetaCache.set(key, {
-        mtimeMs: stats.mtimeMs,
-        size: stats.size,
-        sha256,
-      });
-    }
-
-    return {
-      available: true,
-      fileName: spec.fileName,
-      sizeBytes: stats.size,
-      sha256,
-      url: `/download/${key}`,
-    };
-  } catch (err) {
-    if (err && err.code === 'ENOENT') {
-      fileMetaCache.delete(key);
-      return {
-        available: false,
-        fileName: spec.fileName,
-        sizeBytes: null,
-        sha256: null,
-        url: null,
-      };
-    }
-    throw err;
-  }
-}
-
 const app = express();
 app.disable('x-powered-by');
 
@@ -146,66 +40,21 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get('/api/downloads', async (req, res, next) => {
-  try {
-    const [windows, linux] = await Promise.all([
-      getPlatformInfo('windows'),
-      getPlatformInfo('linux'),
-    ]);
-
-    res.setHeader('Cache-Control', 'no-store');
-    res.json({ windows, linux });
-  } catch (err) {
-    next(err);
-  }
+app.get('/api/downloads', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const files = await installers();
+  if (!files) return res.status(503).json({ error: 'Installers temporarily unavailable.' });
+  res.json(Object.fromEntries([...files].map(([key, file]) => [key, file.info])));
 });
 
-app.get('/download/:platform', async (req, res, next) => {
-  try {
-    const platform = req.params.platform;
-    if (!Object.prototype.hasOwnProperty.call(PLATFORMS, platform)) {
-      res.status(404).json({ error: 'Unknown platform. Use "windows" or "linux".' });
-      return;
-    }
-
-    const spec = PLATFORMS[platform];
-    const externalUrl = getExternalUrl(spec.envVar);
-    if (externalUrl) {
-      res.redirect(302, externalUrl);
-      return;
-    }
-
-    const filePath = path.join(DOWNLOADS_DIR, spec.fileName);
-    let stats;
-    try {
-      stats = await fsp.stat(filePath);
-    } catch (err) {
-      if (err && err.code === 'ENOENT') {
-        res.status(404).json({
-          error: `${spec.fileName} is not available yet.`,
-        });
-        return;
-      }
-      throw err;
-    }
-
-    if (!stats.isFile()) {
-      res.status(404).json({
-        error: `${spec.fileName} is not available yet.`,
-      });
-      return;
-    }
-
-    res.setHeader('Content-Type', spec.contentType);
-    res.setHeader('Cache-Control', 'no-store');
-    res.download(filePath, spec.fileName, (err) => {
-      if (err && !res.headersSent) {
-        next(err);
-      }
-    });
-  } catch (err) {
-    next(err);
-  }
+app.get('/download/:platform', async (req, res) => {
+  const files = await installers();
+  if (!files) return res.status(503).json({ error: 'Installers temporarily unavailable.' });
+  const file = files.get(req.params.platform);
+  if (!file) return res.status(404).json({ error: 'Unknown platform.' });
+  res.setHeader('Cache-Control', 'no-store');
+  if (file.redirect) return res.redirect(302, file.redirect);
+  res.attachment(file.info.fileName).send(file.data);
 });
 
 // Unknown API or download routes return JSON 404 rather than index.html
@@ -214,7 +63,7 @@ app.use('/api', (req, res) => {
 });
 
 app.use('/download', (req, res) => {
-  res.status(404).json({ error: 'Unknown platform. Use "windows" or "linux".' });
+  res.status(404).json({ error: 'Unknown platform.' });
 });
 
 if (fs.existsSync(FRONTEND_DIST_DIR)) {

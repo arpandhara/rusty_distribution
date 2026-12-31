@@ -22,10 +22,13 @@ export default function Footer() {
               Install via Cargo
             </Link>
             <Link to="/windows" className="footer-link">
-              Windows (rusty.exe)
+              Windows (.exe)
             </Link>
             <Link to="/linux" className="footer-link">
-              Linux x86-64 (.tar.gz)
+              Linux x86-64 (.deb)
+            </Link>
+            <Link to="/macos" className="footer-link">
+              macOS (.pkg)
             </Link>
           </div>
         </div>

@@ -42,7 +42,8 @@ export default function Header({ onOpenMenu, burgerRef, isMenuOpen }) {
     pathname !== '/' &&
     pathname !== '/install' &&
     pathname !== '/windows' &&
-    pathname !== '/linux';
+    pathname !== '/linux' &&
+    pathname !== '/macos';
 
   useEffect(() => {
     const onScroll = () => {
@@ -92,6 +93,9 @@ export default function Header({ onOpenMenu, burgerRef, isMenuOpen }) {
             aria-current={pathname === '/linux' ? 'page' : undefined}
           >
             Linux
+          </Link>
+          <Link to="/macos" className="header-link" aria-current={pathname === '/macos' ? 'page' : undefined}>
+            macOS
           </Link>
         </nav>
 

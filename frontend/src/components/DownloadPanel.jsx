@@ -29,7 +29,7 @@ export default function DownloadPanel({ platform, info, loading, error }) {
 
   const fileName =
     info?.fileName ||
-    (platform === 'windows' ? 'rusty.exe' : 'rusty-linux-x86_64.tar.gz');
+    `${platform} installer`;
   const available = Boolean(info?.available && info?.url);
   const formattedSize = formatBytes(info?.sizeBytes);
   const sha256 = typeof info?.sha256 === 'string' && info.sha256 ? info.sha256 : null;
@@ -86,7 +86,7 @@ export default function DownloadPanel({ platform, info, loading, error }) {
       <div className="download-meta-grid">
         <div className="download-meta-item">
           <span className="download-meta-label">Version</span>
-          <span className="download-meta-value">0.1.0</span>
+          <span className="download-meta-value">{info?.version ?? '—'}</span>
         </div>
         <div className="download-meta-item">
           <span className="download-meta-label">File name</span>

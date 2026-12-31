@@ -27,12 +27,12 @@ const FAQS = [
   },
   {
     id: 'smartscreen',
-    question: 'Windows SmartScreen shows a warning when running rusty.exe',
+    question: 'Windows SmartScreen shows a warning when running the installer',
     answer: (
       <>
         Unsigned builds may trigger Windows SmartScreen. Before running the binary,
         verify the SHA-256 hash using{' '}
-        <code>Get-FileHash .\rusty.exe -Algorithm SHA256</code> and compare it against
+        the PowerShell command in the checksum section and compare it against
         the checksum shown in the download panel above.
       </>
     ),
@@ -62,7 +62,7 @@ export default function Windows({ downloads, loading, error }) {
             />
           </h1>
           <p className="platform-hero-note">
-            Windows support is best effort. Linux x86-64 is the build verified in CI.
+            Setup wizard for Windows x64.
           </p>
         </div>
 
@@ -79,56 +79,29 @@ export default function Windows({ downloads, loading, error }) {
       <section className="doc-section">
         <div className="section-header" style={{ marginBottom: 0 }}>
           <Eyebrow tone="brand">Install</Eyebrow>
-          <h2 className="heading-md">Set up rusty.exe</h2>
+          <h2 className="heading-md">Install Rusty</h2>
         </div>
 
         <div className="steps-list">
-          <Reveal delay={0} className="step-row">
+          <Reveal delay={0.0} className="step-row">
             <span className="step-num">01</span>
             <div className="step-content">
-              <h3 className="step-title">Download rusty.exe</h3>
-              <p className="step-desc">
-                Use the download button above to save <code>rusty.exe</code> to your
-                computer.
-              </p>
+              <h3 className="step-title">Open Rusty Setup</h3>
+              <p className="step-desc">Double-click {downloads.windows.fileName} in your Downloads folder.</p>
             </div>
           </Reveal>
-
-          <Reveal delay={0.08} className="step-row">
+          <Reveal delay={0.1} className="step-row">
             <span className="step-num">02</span>
             <div className="step-content">
-              <h3 className="step-title">Move it to C:\Tools\rusty</h3>
-              <p className="step-desc">
-                Create the folder if it does not exist, then move the downloaded binary
-                into it.
-              </p>
-              <CodeBlock
-                label="PowerShell"
-                code={'New-Item -ItemType Directory -Force C:\\Tools\\rusty\nMove-Item .\\rusty.exe C:\\Tools\\rusty\\rusty.exe'}
-              />
+              <h3 className="step-title">Review the license</h3>
+              <p className="step-desc">Accept the terms if you agree and have permission to use Rusty. Click Next.</p>
             </div>
           </Reveal>
-
-          <Reveal delay={0.16} className="step-row">
+          <Reveal delay={0.2} className="step-row">
             <span className="step-num">03</span>
             <div className="step-content">
-              <h3 className="step-title">Add that folder to Path</h3>
-              <p className="step-desc">
-                Open Start, search for <strong>Environment Variables</strong>, edit{' '}
-                <strong>Path</strong> under your user variables, and add{' '}
-                <code>C:\Tools\rusty</code>.
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.24} className="step-row">
-            <span className="step-num">04</span>
-            <div className="step-content">
-              <h3 className="step-title">Open a new terminal and verify</h3>
-              <p className="step-desc">
-                Launch a fresh PowerShell or Command Prompt window and confirm Rusty runs.
-              </p>
-              <CodeBlock label="PowerShell" code="rusty --version" />
+              <h3 className="step-title">Install Rusty</h3>
+              <p className="step-desc">Keep Add Rusty to my PATH selected, click Install, then Finish. Reopen your terminal to use Rusty.</p>
             </div>
           </Reveal>
         </div>
@@ -139,12 +112,12 @@ export default function Windows({ downloads, loading, error }) {
           <Eyebrow tone="brand">Checksum</Eyebrow>
           <h2 className="heading-md">Verify your download</h2>
           <p className="doc-card-text">
-            Run PowerShell in the folder containing <code>rusty.exe</code> and compare
+            Run PowerShell in the folder containing <code>{downloads.windows.fileName}</code> and compare
             the output with the SHA-256 checksum listed above.
           </p>
           <CodeBlock
             label="PowerShell"
-            code="Get-FileHash .\rusty.exe -Algorithm SHA256"
+            code={`Get-FileHash ".\\${downloads.windows.fileName}" -Algorithm SHA256`}
           />
         </Reveal>
 
@@ -222,7 +195,7 @@ export default function Windows({ downloads, loading, error }) {
         <div className="other-platform-info">
           <Eyebrow tone="light">Other platform</Eyebrow>
           <h2 className="other-platform-title">Rusty for Linux</h2>
-          <p className="other-platform-sub">rusty-linux-x86_64.tar.gz · x86-64</p>
+          <p className="other-platform-sub">{downloads.linux.fileName} · x86-64</p>
         </div>
         <PillButton to="/linux" variant="brand">
           Go to Linux

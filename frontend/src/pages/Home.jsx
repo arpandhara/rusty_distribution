@@ -325,7 +325,7 @@ function WhyRustySection() {
   );
 }
 
-export default function Home({ heroReady }) {
+export default function Home({ heroReady, downloads }) {
   const heroRef = useRef(null);
 
   useEffect(() => {
@@ -357,11 +357,14 @@ export default function Home({ heroReady }) {
               A distributed version control system written from scratch in Rust.
             </p>
             <div className="hero-actions">
-              <PillButton to="/windows" variant="white">
+              <PillButton href="/download/windows" download variant="white">
                 Download for Windows
               </PillButton>
-              <PillButton to="/linux" variant="ink">
+              <PillButton href="/download/linux" download variant="ink">
                 Download for Linux
+              </PillButton>
+              <PillButton to="/macos" variant="white">
+                Download for macOS
               </PillButton>
             </div>
           </Reveal>
@@ -430,16 +433,16 @@ export default function Home({ heroReady }) {
             <article className="platform-card platform-card--windows on-brand">
               <div className="platform-card-top">
                 <WindowsIcon />
-                <span className="platform-card-tag">v0.1.0</span>
+                <span className="platform-card-tag">{downloads.windows.version ? `v${downloads.windows.version}` : 'Installer'}</span>
               </div>
               <div className="platform-card-body">
                 <h3 className="platform-card-title">Windows</h3>
-                <p className="platform-card-file">rusty.exe</p>
+                <p className="platform-card-file">{downloads.windows.fileName}</p>
                 <p className="platform-card-note">
                   Windows support is best effort. Verify your SHA-256 hash after download.
                 </p>
                 <div className="platform-card-cta">
-                  <PillButton to="/windows" variant="white">
+                  <PillButton href="/download/windows" download variant="white">
                     Windows download
                   </PillButton>
                 </div>
@@ -451,18 +454,38 @@ export default function Home({ heroReady }) {
             <article className="platform-card platform-card--linux on-dark">
               <div className="platform-card-top">
                 <LinuxIcon />
-                <span className="platform-card-tag">x86-64 · CI verified</span>
+                <span className="platform-card-tag">x86-64</span>
               </div>
               <div className="platform-card-body">
                 <h3 className="platform-card-title">Linux</h3>
-                <p className="platform-card-file">rusty-linux-x86_64.tar.gz</p>
+                <p className="platform-card-file">{downloads.linux.fileName}</p>
                 <p className="platform-card-note">
-                  Prebuilt archive for x86-64 Linux with both rusty and rty binaries.
+                  Install the package on Ubuntu 24.04, then open Rusty Setup from Applications.
                 </p>
                 <div className="platform-card-cta">
-                  <PillButton to="/linux" variant="brand">
+                  <PillButton href="/download/linux" download variant="brand">
                     Linux download
                   </PillButton>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+          <Reveal delay={0.22}>
+            <article className="platform-card platform-card--windows on-brand">
+              <div className="platform-card-top">
+                <svg className="platform-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M12 17v4M7 21h10M2 14h20" />
+                </svg>
+                <span className="platform-card-tag">{downloads.macos.version ? `v${downloads.macos.version}` : 'Installer'}</span>
+              </div>
+              <div className="platform-card-body">
+                <h3 className="platform-card-title">macOS</h3>
+                <p className="platform-card-file">Apple Silicon / Intel · .pkg</p>
+                <p className="platform-card-note">Check About This Mac to choose your installer.</p>
+                <div className="platform-card-cta hero-actions">
+                  <PillButton href="/download/macos" download variant="white">Apple Silicon</PillButton>
+                  <PillButton href="/download/macos-intel" download variant="ink">Intel</PillButton>
                 </div>
               </div>
             </article>

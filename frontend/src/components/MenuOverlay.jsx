@@ -11,7 +11,8 @@ const MENU_ITEMS = [
   { label: 'Install', to: '/install', num: '02' },
   { label: 'Windows', to: '/windows', num: '03' },
   { label: 'Linux', to: '/linux', num: '04' },
-  { label: 'GitHub', href: GITHUB_URL, num: '05', external: true },
+  { label: 'macOS', to: '/macos', num: '05' },
+  { label: 'GitHub', href: GITHUB_URL, num: '06', external: true },
 ];
 
 function MenuLogo() {

@@ -1,20 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 
 const EMPTY_STATE = {
-  windows: {
-    available: false,
-    fileName: 'rusty.exe',
-    sizeBytes: null,
-    sha256: null,
-    url: null,
-  },
-  linux: {
-    available: false,
-    fileName: 'rusty-linux-x86_64.tar.gz',
-    sizeBytes: null,
-    sha256: null,
-    url: null,
-  },
+  windows: { available: false, fileName: 'Windows installer (.exe)' },
+  linux: { available: false, fileName: 'Ubuntu installer (.deb)' },
+  macos: { available: false, fileName: 'Apple Silicon installer (.pkg)' },
+  'macos-intel': { available: false, fileName: 'Intel installer (.pkg)' },
 };
 
 export function useDownloads() {
@@ -35,6 +25,8 @@ export function useDownloads() {
       }
       const json = await response.json();
       setData({
+        macos: json.macos ?? EMPTY_STATE.macos,
+        'macos-intel': json['macos-intel'] ?? EMPTY_STATE['macos-intel'],
         windows: json.windows ?? EMPTY_STATE.windows,
         linux: json.linux ?? EMPTY_STATE.linux,
       });

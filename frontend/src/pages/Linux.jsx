@@ -29,7 +29,7 @@ const FAQS = [
     question: 'GLIBC version not found',
     answer: (
       <>
-        If your distribution ships an older glibc than the prebuilt archive expects,
+        If your distribution ships an older glibc than the installer expects,
         compile Rusty locally using the <strong>Build from source</strong> commands
         above.
       </>
@@ -59,7 +59,7 @@ export default function Linux({ downloads, loading, error }) {
               duration={1.0}
             />
           </h1>
-          <p className="platform-hero-note">For x86-64.</p>
+          <p className="platform-hero-note">For Ubuntu 24.04 x86-64.</p>
         </div>
 
         <div className="platform-hero-bottom">
@@ -75,47 +75,29 @@ export default function Linux({ downloads, loading, error }) {
       <section className="doc-section">
         <div className="section-header" style={{ marginBottom: 0 }}>
           <Eyebrow tone="brand">Install</Eyebrow>
-          <h2 className="heading-md">Extract and install</h2>
+          <h2 className="heading-md">Install Rusty</h2>
         </div>
 
         <div className="steps-list">
-          <Reveal delay={0} className="step-row">
+          <Reveal delay={0.0} className="step-row">
             <span className="step-num">01</span>
             <div className="step-content">
-              <h3 className="step-title">Extract the archive</h3>
-              <p className="step-desc">
-                Unpack <code>rusty-linux-x86_64.tar.gz</code> in the directory where you
-                downloaded it.
-              </p>
-              <CodeBlock
-                label="Shell"
-                code="tar -xzf rusty-linux-x86_64.tar.gz"
-              />
+              <h3 className="step-title">Open the package</h3>
+              <p className="step-desc">Open {downloads.linux.fileName} in App Center and click Install.</p>
             </div>
           </Reveal>
-
-          <Reveal delay={0.08} className="step-row">
+          <Reveal delay={0.1} className="step-row">
             <span className="step-num">02</span>
             <div className="step-content">
-              <h3 className="step-title">Move rusty and rty onto your PATH</h3>
-              <p className="step-desc">
-                Install both commands into <code>/usr/local/bin/</code>.
-              </p>
-              <CodeBlock
-                label="Shell"
-                code="sudo mv rusty rty /usr/local/bin/"
-              />
+              <h3 className="step-title">Launch Rusty Setup</h3>
+              <p className="step-desc">Open Rusty Setup from Applications. Review the license and accept it if you agree and have permission.</p>
             </div>
           </Reveal>
-
-          <Reveal delay={0.16} className="step-row">
+          <Reveal delay={0.2} className="step-row">
             <span className="step-num">03</span>
             <div className="step-content">
-              <h3 className="step-title">Confirm the installation</h3>
-              <p className="step-desc">
-                Check that the binary executes and reports its version.
-              </p>
-              <CodeBlock label="Shell" code="rusty --version" />
+              <h3 className="step-title">Install Rusty</h3>
+              <p className="step-desc">Click Install, then Finish. Sign out and back in to refresh your PATH.</p>
             </div>
           </Reveal>
         </div>
@@ -126,12 +108,12 @@ export default function Linux({ downloads, loading, error }) {
           <Eyebrow tone="brand">Checksum</Eyebrow>
           <h2 className="heading-md">Verify your download</h2>
           <p className="doc-card-text">
-            Compute the SHA-256 digest of <code>rusty-linux-x86_64.tar.gz</code> and
+            Compute the SHA-256 digest of <code>{downloads.linux.fileName}</code> and
             match it against the checksum in the download panel above.
           </p>
           <CodeBlock
             label="Shell"
-            code="sha256sum rusty-linux-x86_64.tar.gz"
+            code={`sha256sum "${downloads.linux.fileName}"`}
           />
         </Reveal>
 
@@ -209,7 +191,7 @@ export default function Linux({ downloads, loading, error }) {
         <div className="other-platform-info">
           <Eyebrow tone="ink">Other platform</Eyebrow>
           <h2 className="other-platform-title">Rusty for Windows</h2>
-          <p className="other-platform-sub">rusty.exe · best effort</p>
+          <p className="other-platform-sub">{downloads.windows.fileName} · x64</p>
         </div>
         <PillButton to="/windows" variant="white">
           Go to Windows

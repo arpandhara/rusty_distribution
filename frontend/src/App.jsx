@@ -8,6 +8,7 @@ import Loader from './components/Loader.jsx';
 import Home from './pages/Home.jsx';
 import Install from './pages/Install.jsx';
 import Windows from './pages/Windows.jsx';
+import MacOS from './pages/MacOS.jsx';
 import Linux from './pages/Linux.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { useDownloads } from './hooks/useDownloads.js';
@@ -79,7 +80,7 @@ export default function App() {
 
       <main id="main-content">
         <Routes>
-          <Route path="/" element={<Home heroReady={heroReady} />} />
+          <Route path="/" element={<Home downloads={downloads} heroReady={heroReady} />} />
           <Route path="/install" element={<Install />} />
           <Route
             path="/windows"
@@ -93,6 +94,7 @@ export default function App() {
               <Linux downloads={downloads} loading={loading} error={error} />
             }
           />
+          <Route path="/macos" element={<MacOS downloads={downloads} loading={loading} error={error} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
 
