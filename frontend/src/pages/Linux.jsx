@@ -38,6 +38,8 @@ const FAQS = [
 ];
 
 export default function Linux({ downloads, loading, error }) {
+  const [platform, setPlatform] = useState('linux');
+  const selected = downloads[platform];
   const [openFaq, setOpenFaq] = useState(FAQS[0].id);
   const prefersReduced = useReducedMotion();
 
@@ -59,13 +61,21 @@ export default function Linux({ downloads, loading, error }) {
               duration={1.0}
             />
           </h1>
-          <p className="platform-hero-note">For Ubuntu 24.04 x86-64.</p>
+          <p className="platform-hero-note">For x86-64 systems with glibc 2.39 or newer.</p>
         </div>
 
         <div className="platform-hero-bottom">
+          <div className="hero-actions" role="group" aria-label="Linux distribution">
+            {[['linux', 'Ubuntu'], ['arch', 'Arch Linux'], ['fedora', 'Fedora']].map(([key, label]) => (
+              <button key={key} type="button" aria-pressed={platform === key}
+                className={`pill-btn pill-btn--${platform === key ? 'ink' : 'white'}`}
+                onClick={() => setPlatform(key)}>{label}</button>
+            ))}
+          </div>
           <DownloadPanel
-            platform="linux"
-            info={downloads.linux}
+            key={platform}
+            platform={platform}
+            info={selected}
             loading={loading}
             error={error}
           />
@@ -83,7 +93,11 @@ export default function Linux({ downloads, loading, error }) {
             <span className="step-num">01</span>
             <div className="step-content">
               <h3 className="step-title">Open the package</h3>
-              <p className="step-desc">Open {downloads.linux.fileName} in App Center and click Install.</p>
+              <p className="step-desc">
+                Open {selected.fileName} in {platform === 'arch'
+                  ? 'a graphical package manager that supports local Arch packages, such as Pamac'
+                  : platform === 'fedora' ? 'GNOME Software on Fedora' : 'App Center on Ubuntu 24.04'} and click Install.
+              </p>
             </div>
           </Reveal>
           <Reveal delay={0.1} className="step-row">
@@ -108,12 +122,12 @@ export default function Linux({ downloads, loading, error }) {
           <Eyebrow tone="brand">Checksum</Eyebrow>
           <h2 className="heading-md">Verify your download</h2>
           <p className="doc-card-text">
-            Compute the SHA-256 digest of <code>{downloads.linux.fileName}</code> and
+            Compute the SHA-256 digest of <code>{selected.fileName}</code> and
             match it against the checksum in the download panel above.
           </p>
           <CodeBlock
             label="Shell"
-            code={`sha256sum "${downloads.linux.fileName}"`}
+            code={`sha256sum "${selected.fileName}"`}
           />
         </Reveal>
 

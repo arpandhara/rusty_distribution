@@ -3,6 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 const EMPTY_STATE = {
   windows: { available: false, fileName: 'Windows installer (.exe)' },
   linux: { available: false, fileName: 'Ubuntu installer (.deb)' },
+  arch: { available: false, fileName: 'Arch Linux installer (.pkg.tar.zst)' },
+  fedora: { available: false, fileName: 'Fedora installer (.rpm)' },
   macos: { available: false, fileName: 'Apple Silicon installer (.pkg)' },
   'macos-intel': { available: false, fileName: 'Intel installer (.pkg)' },
 };
@@ -29,6 +31,8 @@ export function useDownloads() {
         'macos-intel': json['macos-intel'] ?? EMPTY_STATE['macos-intel'],
         windows: json.windows ?? EMPTY_STATE.windows,
         linux: json.linux ?? EMPTY_STATE.linux,
+        arch: json.arch ?? EMPTY_STATE.arch,
+        fedora: json.fedora ?? EMPTY_STATE.fedora,
       });
     } catch (err) {
       if (err && err.name === 'AbortError') return;

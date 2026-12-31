@@ -360,7 +360,7 @@ export default function Home({ heroReady, downloads }) {
               <PillButton href="/download/windows" download variant="white">
                 Download for Windows
               </PillButton>
-              <PillButton href="/download/linux" download variant="ink">
+              <PillButton to="/linux" variant="ink">
                 Download for Linux
               </PillButton>
               <PillButton to="/macos" variant="white">
@@ -458,14 +458,14 @@ export default function Home({ heroReady, downloads }) {
               </div>
               <div className="platform-card-body">
                 <h3 className="platform-card-title">Linux</h3>
-                <p className="platform-card-file">{downloads.linux.fileName}</p>
+                <p className="platform-card-file">.deb / .pkg.tar.zst / .rpm</p>
                 <p className="platform-card-note">
-                  Install the package on Ubuntu 24.04, then open Rusty Setup from Applications.
+                  Install your distribution’s package, then open Rusty Setup from Applications.
                 </p>
-                <div className="platform-card-cta">
-                  <PillButton href="/download/linux" download variant="brand">
-                    Linux download
-                  </PillButton>
+                <div className="platform-card-cta hero-actions">
+                  <PillButton href="/download/linux" download variant="brand">Ubuntu</PillButton>
+                  <PillButton href="/download/arch" download disabled={!downloads.arch.available} variant="white">Arch</PillButton>
+                  <PillButton href="/download/fedora" download disabled={!downloads.fedora.available} variant="white">Fedora</PillButton>
                 </div>
               </div>
             </article>

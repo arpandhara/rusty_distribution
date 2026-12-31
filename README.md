@@ -47,7 +47,7 @@ frontend/
 
 ## Installer downloads
 
-Use Node.js 20+ and run the Express backend. The website checks the latest published GitHub Release in `DeepArnav1102/rusty` every ten minutes on demand. `/download/windows`, `/download/linux`, `/download/macos` (Apple Silicon) and `/download/macos-intel` redirect to the corresponding installer assets. `/api/downloads` reports filenames, versions, sizes and SHA-256 digests.
+Use Node.js 20+ and run the Express backend. The website checks the latest published GitHub Release in `DeepArnav1102/rusty` every ten minutes on demand. `/download/windows`, `/download/linux` (Ubuntu), `/download/arch`, `/download/fedora`, `/download/macos` (Apple Silicon) and `/download/macos-intel` redirect to the corresponding installer assets. `/api/downloads` reports filenames, versions, sizes and SHA-256 digests.
 
 No token is required for public releases. An optional server-only `GITHUB_TOKEN` with Contents read access increases the API rate limit. Before the first release, the backend can serve the previous verified build from run 53018772850 via nightly.link or a token with Actions read access. New testing builds never replace published releases. The last complete release stays cached during transient failures.
 

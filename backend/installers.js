@@ -7,6 +7,8 @@ const api = `${repoApi}/actions`;
 const platforms = {
   windows: ['rusty-windows-2022', /^Rusty-Setup-([\w.+-]+)-x64\.exe$/],
   linux: ['rusty-ubuntu-24.04', /^Rusty-Setup-([\w.+-]+)-amd64\.deb$/],
+  arch: [null, /^rusty-setup-([\w.+-]+)-\d+-x86_64\.pkg\.tar\.zst$/],
+  fedora: [null, /^rusty-setup-([\w.+-]+)-\d+\.x86_64\.rpm$/],
   macos: ['rusty-macos-15', /^Rusty-([\w.+-]+)-arm64\.pkg$/],
   'macos-intel': ['rusty-macos-15-intel', /^Rusty-([\w.+-]+)-x86_64\.pkg$/],
 };
@@ -60,8 +62,9 @@ async function refresh() {
     const release = await response.json();
     const version = release.tag_name.replace(/^v/, '');
     const files = new Map();
-    for (const [key, [, pattern]] of Object.entries(platforms)) {
+    for (const [key, [legacyArtifact, pattern]] of Object.entries(platforms)) {
       const asset = release.assets.find(a => a.name.match(pattern)?.[1] === version);
+      if (!asset && !legacyArtifact) continue;
       if (!asset || !asset.size || !/^sha256:[a-f0-9]{64}$/.test(asset.digest)) {
         throw new Error(`Incomplete ${key} release asset for ${version}`);
       }
@@ -81,7 +84,7 @@ async function refresh() {
   if (cache) return cache;
   const id = 53018772850;
   const { artifacts } = await (await request(`${api}/runs/${id}/artifacts`)).json();
-  const entries = await Promise.all(Object.entries(platforms).map(([key, [name, pattern]]) =>
+  const entries = await Promise.all(Object.entries(platforms).filter(([, [name]]) => name).map(([key, [name, pattern]]) =>
     extract(id, artifacts.find(a => a.name === name && !a.expired), pattern, key)
   ));
   return { id, files: new Map(entries) };

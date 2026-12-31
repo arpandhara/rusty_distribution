@@ -25,7 +25,7 @@ export default function Footer() {
               Windows (.exe)
             </Link>
             <Link to="/linux" className="footer-link">
-              Linux x86-64 (.deb)
+              Linux x86-64
             </Link>
             <Link to="/macos" className="footer-link">
               macOS (.pkg)

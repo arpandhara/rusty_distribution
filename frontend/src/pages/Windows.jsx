@@ -195,7 +195,7 @@ export default function Windows({ downloads, loading, error }) {
         <div className="other-platform-info">
           <Eyebrow tone="light">Other platform</Eyebrow>
           <h2 className="other-platform-title">Rusty for Linux</h2>
-          <p className="other-platform-sub">{downloads.linux.fileName} · x86-64</p>
+          <p className="other-platform-sub">Ubuntu, Arch Linux and Fedora · x86-64</p>
         </div>
         <PillButton to="/linux" variant="brand">
           Go to Linux
