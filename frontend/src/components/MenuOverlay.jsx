@@ -8,9 +8,10 @@ const LICENSE_URL = 'https://github.com/DeepArnav1102/rusty/blob/main/LICENSE';
 
 const MENU_ITEMS = [
   { label: 'Home', to: '/', num: '01' },
-  { label: 'Windows', to: '/windows', num: '02' },
-  { label: 'Linux', to: '/linux', num: '03' },
-  { label: 'GitHub', href: GITHUB_URL, num: '04', external: true },
+  { label: 'Install', to: '/install', num: '02' },
+  { label: 'Windows', to: '/windows', num: '03' },
+  { label: 'Linux', to: '/linux', num: '04' },
+  { label: 'GitHub', href: GITHUB_URL, num: '05', external: true },
 ];
 
 function MenuLogo() {

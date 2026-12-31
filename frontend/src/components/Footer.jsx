@@ -18,6 +18,9 @@ export default function Footer() {
         <div className="footer-col">
           <span className="footer-col-title">Download</span>
           <div className="footer-links">
+            <Link to="/install" className="footer-link">
+              Install via Cargo
+            </Link>
             <Link to="/windows" className="footer-link">
               Windows (rusty.exe)
             </Link>

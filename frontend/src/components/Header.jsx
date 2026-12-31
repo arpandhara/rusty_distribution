@@ -39,7 +39,10 @@ export default function Header({ onOpenMenu, burgerRef, isMenuOpen }) {
   const [scrolled, setScrolled] = useState(false);
 
   const isLightRoute =
-    pathname !== '/' && pathname !== '/windows' && pathname !== '/linux';
+    pathname !== '/' &&
+    pathname !== '/install' &&
+    pathname !== '/windows' &&
+    pathname !== '/linux';
 
   useEffect(() => {
     const onScroll = () => {
@@ -68,6 +71,13 @@ export default function Header({ onOpenMenu, burgerRef, isMenuOpen }) {
         <nav className="header-nav-left" aria-label="Primary">
           <Link to="/#features" className="header-link">
             Features
+          </Link>
+          <Link
+            to="/install"
+            className="header-link"
+            aria-current={pathname === '/install' ? 'page' : undefined}
+          >
+            Install
           </Link>
           <Link
             to="/windows"

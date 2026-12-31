@@ -11,6 +11,7 @@ import FeatureCarousel from '../components/FeatureCarousel.jsx';
 import Eyebrow from '../components/Eyebrow.jsx';
 import PillButton from '../components/PillButton.jsx';
 import CodeBlock from '../components/CodeBlock.jsx';
+import InstallRusty from '../components/InstallRusty.jsx';
 import Reveal, { ClipReveal, EXPO_EASE } from '../components/Reveal.jsx';
 
 const WHY_SLIDES = [
@@ -492,6 +493,9 @@ export default function Home({ heroReady }) {
           </Reveal>
         </div>
       </section>
+
+      {/* 7.5b Download & Install Rusty */}
+      <InstallRusty id="install" />
 
       {/* 7.6 First commit */}
       <section className="start-section">

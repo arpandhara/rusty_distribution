@@ -22,6 +22,7 @@ export default function CodeBlock({
   prompt = '',
   compact = false,
   className = '',
+  copyAriaLabel,
 }) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef(null);
@@ -43,6 +44,10 @@ export default function CodeBlock({
     }
   };
 
+  const buttonLabel = copied
+    ? 'Copied to clipboard'
+    : copyAriaLabel || (label ? `Copy ${label} command` : 'Copy command');
+
   return (
     <div
       className={`code-block ${compact ? 'code-block--compact' : ''} ${className}`.trim()}
@@ -54,9 +59,10 @@ export default function CodeBlock({
             type="button"
             className={`code-block-copy ${copied ? 'code-block-copy--copied' : ''}`.trim()}
             onClick={handleCopy}
-            aria-label={copied ? 'Copied to clipboard' : `Copy ${label} command`}
+            aria-label={buttonLabel}
+            aria-live="polite"
           >
-            {copied ? 'Copied' : 'Copy'}
+            {copied ? 'Copied!' : 'Copy'}
           </button>
         </div>
       ) : null}
@@ -72,9 +78,10 @@ export default function CodeBlock({
             type="button"
             className={`code-block-copy ${copied ? 'code-block-copy--copied' : ''}`.trim()}
             onClick={handleCopy}
-            aria-label={copied ? 'Copied to clipboard' : 'Copy command'}
+            aria-label={buttonLabel}
+            aria-live="polite"
           >
-            {copied ? 'Copied' : 'Copy'}
+            {copied ? 'Copied!' : 'Copy'}
           </button>
         ) : null}
       </div>

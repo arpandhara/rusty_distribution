@@ -6,6 +6,7 @@ import Footer from './components/Footer.jsx';
 import MenuOverlay from './components/MenuOverlay.jsx';
 import Loader from './components/Loader.jsx';
 import Home from './pages/Home.jsx';
+import Install from './pages/Install.jsx';
 import Windows from './pages/Windows.jsx';
 import Linux from './pages/Linux.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -79,6 +80,7 @@ export default function App() {
       <main id="main-content">
         <Routes>
           <Route path="/" element={<Home heroReady={heroReady} />} />
+          <Route path="/install" element={<Install />} />
           <Route
             path="/windows"
             element={
