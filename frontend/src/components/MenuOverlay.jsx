@@ -91,7 +91,9 @@ export default function MenuOverlay({ open, onClose, returnFocusRef }) {
   }, [open, onClose, returnFocusRef]);
 
   return (
-    <AnimatePresence>
+    <>
+      <style href="rusty-menu-overlay" precedence="default">{STYLES}</style>
+      <AnimatePresence>
       {open && (
         <motion.div
           ref={overlayRef}
@@ -180,6 +182,110 @@ export default function MenuOverlay({ open, onClose, returnFocusRef }) {
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </>
   );
 }
+
+const STYLES = `
+/* Menu Overlay */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: var(--brand);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+@media (min-width: 640px) {
+  .menu-overlay {
+    padding: 2rem 2.5rem;
+  }
+}
+
+.menu-overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-close-btn {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .menu-close-btn:hover {
+    transform: rotate(90deg);
+  }
+}
+
+.menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: auto 0;
+  padding: 2rem 0;
+}
+
+.menu-link-item {
+  overflow: hidden;
+}
+
+.menu-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: clamp(2.75rem, 11vw, 7.5rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-transform: uppercase;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+}
+
+.menu-link-num {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .menu-link:hover {
+    transform: translateX(0.75rem);
+  }
+}
+
+.menu-overlay-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  border-top: 1px solid rgba(26, 14, 6, 0.22);
+  padding-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+.menu-overlay-bottom a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+`;

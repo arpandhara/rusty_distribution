@@ -58,6 +58,8 @@ export default function PillButton({
   const shouldNudge = showArrow && hovered && canHover && !prefersReduced && !disabled;
   const classes = `pill-btn pill-btn--${variant} ${disabled ? 'pill-btn--disabled' : ''} ${className}`.trim();
 
+  const styleTag = <style href="rusty-pill-btn" precedence="default">{STYLES}</style>;
+
   const inner = (
     <>
       <span>{children}</span>
@@ -82,7 +84,7 @@ export default function PillButton({
 
   if (disabled) {
     return (
-      <button
+      <>{styleTag}<button
         type="button"
         className={classes}
         disabled
@@ -90,21 +92,21 @@ export default function PillButton({
         aria-label={ariaLabel}
       >
         {inner}
-      </button>
+      </button></>
     );
   }
 
   if (to) {
     return (
-      <Link to={to} className={classes} aria-label={ariaLabel} {...hoverProps}>
+      <>{styleTag}<Link to={to} className={classes} aria-label={ariaLabel} {...hoverProps}>
         {inner}
-      </Link>
+      </Link></>
     );
   }
 
   if (href) {
     return (
-      <a
+      <>{styleTag}<a
         href={href}
         download={download}
         target={external ? '_blank' : undefined}
@@ -114,12 +116,12 @@ export default function PillButton({
         {...hoverProps}
       >
         {inner}
-      </a>
+      </a></>
     );
   }
 
   return (
-    <button
+    <>{styleTag}<button
       type={type}
       className={classes}
       onClick={onClick}
@@ -127,6 +129,92 @@ export default function PillButton({
       {...hoverProps}
     >
       {inner}
-    </button>
+    </button></>
   );
 }
+
+const STYLES = `
+/* Pill Button */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, opacity 220ms ease;
+}
+
+.pill-btn--white {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.pill-btn--ink {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.pill-btn--brand {
+  background: var(--brand);
+  color: var(--ink);
+}
+
+.pill-btn--deep {
+  background: var(--brand-deep);
+  color: var(--white);
+}
+
+.pill-btn--outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.pill-btn--outline-white {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.pill-btn--disabled,
+.pill-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pill-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .pill-btn--white:not(:disabled):not(.pill-btn--disabled):hover {
+    background: var(--surface);
+  }
+
+  .pill-btn--ink:not(:disabled):not(.pill-btn--disabled):hover {
+    background: #2f1b0d;
+  }
+
+  .pill-btn--brand:not(:disabled):not(.pill-btn--disabled):hover {
+    background: var(--brand-light);
+  }
+
+  .pill-btn--deep:not(:disabled):not(.pill-btn--disabled):hover {
+    background: #983d00;
+  }
+
+  .pill-btn--outline:not(:disabled):not(.pill-btn--disabled):hover {
+    background: var(--ink);
+    color: var(--white);
+  }
+}
+`;

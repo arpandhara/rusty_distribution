@@ -36,8 +36,10 @@ export default function FeatureCarousel() {
   const current = SNIPPETS[index];
 
   return (
-    <div
-      className="hero-carousel on-dark"
+    <>
+      <style href="rusty-feature-carousel" precedence="default">{STYLES}</style>
+      <div
+        className="hero-carousel on-dark"
       aria-label="Rusty command examples"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -78,6 +80,88 @@ export default function FeatureCarousel() {
           </motion.div>
         </AnimatePresence>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
+
+const STYLES = `
+/* Hero Feature Carousel (frosted card) */
+.hero-carousel {
+  width: min(26rem, 40vw);
+  background: rgba(26, 14, 6, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-card);
+  padding: 1.15rem 1.25rem;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .hero-carousel {
+    display: none;
+  }
+}
+
+.hero-carousel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero-carousel-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--brand-light);
+}
+
+.hero-carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-carousel-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: width 260ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms ease;
+}
+
+.hero-carousel-dot--active {
+  width: 1.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-light);
+}
+
+.hero-carousel-stage {
+  min-height: 3.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.hero-carousel-cmd {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.hero-carousel-hint {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 1.35;
+}
+`;

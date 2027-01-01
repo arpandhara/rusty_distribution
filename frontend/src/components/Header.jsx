@@ -67,7 +67,9 @@ export default function Header({ onOpenMenu, burgerRef, isMenuOpen }) {
     .join(' ');
 
   return (
-    <header className={headerClass}>
+    <>
+      <style href="rusty-header" precedence="default">{STYLES}</style>
+      <header className={headerClass}>
       <div className="site-header-inner">
         <nav className="header-nav-left" aria-label="Primary">
           <Link to="/#features" className="header-link">
@@ -130,6 +132,160 @@ export default function Header({ onOpenMenu, burgerRef, isMenuOpen }) {
           </button>
         </div>
       </div>
-    </header>
+      </header>
+    </>
   );
 }
+
+const STYLES = `
+/* Header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  padding: 1.125rem 1.5rem;
+  pointer-events: none;
+  transition: padding 260ms ease;
+}
+
+@media (min-width: 640px) {
+  .site-header {
+    padding: 1.5rem 2.25rem;
+  }
+}
+
+.site-header-inner {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-pill);
+  transition: background-color 280ms ease, box-shadow 280ms ease, border-color 280ms ease, padding 280ms ease;
+  border: 1px solid transparent;
+}
+
+.site-header--scrolled .site-header-inner {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: var(--hairline);
+  box-shadow: 0 10px 30px -20px rgba(26, 14, 6, 0.25);
+  padding: 0.55rem 1rem;
+}
+
+.site-header--on-light .site-header-inner {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--hairline);
+}
+
+.header-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  justify-self: start;
+}
+
+.header-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  justify-self: end;
+}
+
+.header-logo-link {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+.header-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  position: relative;
+  padding: 0.25rem 0;
+  white-space: nowrap;
+}
+
+.header-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .header-link:hover::after,
+  .header-link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+}
+
+.header-link[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.header-burger {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  flex-shrink: 0;
+  transition: transform 240ms ease, background-color 220ms ease;
+}
+
+.header-burger-line {
+  display: block;
+  width: 1.1rem;
+  height: 1.5px;
+  background: var(--white);
+  border-radius: 2px;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .header-burger:hover {
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header-inner {
+    grid-template-columns: 1fr auto;
+    padding: 0.4rem 0.5rem 0.4rem 0.9rem;
+  }
+
+  .header-nav-left,
+  .header-github-desktop {
+    display: none;
+  }
+
+  .header-logo-link {
+    justify-self: start;
+    padding-left: 0;
+  }
+
+  .brand-logo-img {
+    height: 1.7rem;
+  }
+}
+`;

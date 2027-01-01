@@ -56,7 +56,9 @@ export default function Loader({ visible, onComplete }) {
   if (prefersReduced) return null;
 
   return (
-    <AnimatePresence>
+    <>
+      <style href="rusty-loader" precedence="default">{STYLES}</style>
+      <AnimatePresence>
       {visible && (
         <motion.div
           className="loader-curtain"
@@ -86,6 +88,56 @@ export default function Loader({ visible, onComplete }) {
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </>
   );
 }
+
+const STYLES = `
+/* Loader */
+.loader-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--brand);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.loader-logo-wrap {
+  overflow: hidden;
+  padding-bottom: 0.25rem;
+}
+
+.loader-logo-wrap .brand-logo-img {
+  height: clamp(2.75rem, 7vw, 4.25rem);
+}
+
+.loader-logo-wrap .brand-logo-fallback {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.loader-logo-wrap .brand-logo-mark {
+  width: clamp(2.25rem, 5vw, 3.25rem);
+  height: clamp(2.25rem, 5vw, 3.25rem);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.loader-track {
+  width: min(16rem, 65vw);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+
+.loader-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  transform-origin: left center;
+}
+`;
