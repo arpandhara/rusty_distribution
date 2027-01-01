@@ -38,8 +38,17 @@ export default function Footer() {
         <div className="footer-col">
           <span className="footer-col-title">Project</span>
           <div className="footer-links">
-            <Link to="/#features" className="footer-link">
-              Features
+            <Link to="/features/version-control" className="footer-link">
+              Version control
+            </Link>
+            <Link to="/features/branch-and-merge" className="footer-link">
+              Branch and merge
+            </Link>
+            <Link to="/features/sync" className="footer-link">
+              Sync
+            </Link>
+            <Link to="/features/code-knowledge-graph" className="footer-link">
+              Code knowledge graph
             </Link>
             <a
               href={GITHUB_URL}

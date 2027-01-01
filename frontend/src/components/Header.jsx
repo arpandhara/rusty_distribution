@@ -43,7 +43,8 @@ export default function Header({ onOpenMenu, burgerRef, isMenuOpen }) {
     pathname !== '/install' &&
     pathname !== '/windows' &&
     pathname !== '/linux' &&
-    pathname !== '/macos';
+    pathname !== '/macos' &&
+    !pathname.startsWith('/features/');
 
   useEffect(() => {
     const onScroll = () => {

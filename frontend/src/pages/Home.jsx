@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AnimatePresence,
   motion,
@@ -49,30 +50,25 @@ const FEATURES = [
     num: '01',
     title: 'Version control',
     desc: 'init, status, add, commit, diff, log, blame.',
+    path: '/features/version-control',
   },
   {
     num: '02',
     title: 'Branch and merge',
     desc: 'branches, merge, rebase, cherry-pick, stash and tags.',
+    path: '/features/branch-and-merge',
   },
   {
     num: '03',
     title: 'Sync',
     desc: 'clone, fetch, pull and push with a compatible server.',
+    path: '/features/sync',
   },
   {
     num: '04',
     title: 'Code knowledge graph',
     desc: 'Rust, Python, TypeScript/TSX and Go, with a read-only MCP server.',
-  },
-  {
-    num: '05',
-    title: 'Terminal UI',
-    desc: (
-      <>
-        Run <code>rusty</code> with no arguments.
-      </>
-    ),
+    path: '/features/code-knowledge-graph',
   },
 ];
 
@@ -393,23 +389,25 @@ export default function Home({ heroReady, downloads }) {
 
         <div className="features-list">
           {FEATURES.map((item, idx) => (
-            <Reveal key={item.num} delay={idx * 0.08} className="feature-row">
-              <span className="feature-num">{item.num}</span>
-              <div className="feature-body">
-                <h3 className="feature-title">{item.title}</h3>
-                <p className="feature-desc">{item.desc}</p>
-              </div>
-              <span className="feature-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M3 8h9.5M8.5 4l4 4-4 4"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
+            <Reveal key={item.num} delay={idx * 0.08}>
+              <Link to={item.path} className="feature-row">
+                <span className="feature-num">{item.num}</span>
+                <div className="feature-body">
+                  <h3 className="feature-title">{item.title}</h3>
+                  <p className="feature-desc">{item.desc}</p>
+                </div>
+                <span className="feature-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M3 8h9.5M8.5 4l4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              </Link>
             </Reveal>
           ))}
         </div>

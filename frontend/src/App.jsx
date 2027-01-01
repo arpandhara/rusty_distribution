@@ -7,10 +7,12 @@ import MenuOverlay from './components/MenuOverlay.jsx';
 import Loader from './components/Loader.jsx';
 import Home from './pages/Home.jsx';
 import Install from './pages/Install.jsx';
+import FeaturePage from './pages/FeaturePage.jsx';
 import Windows from './pages/Windows.jsx';
 import MacOS from './pages/MacOS.jsx';
 import Linux from './pages/Linux.jsx';
 import NotFound from './pages/NotFound.jsx';
+import { FEATURE_PAGES } from './data/features.js';
 import { useDownloads } from './hooks/useDownloads.js';
 import { useLenis } from './hooks/useLenis.js';
 
@@ -83,6 +85,13 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home downloads={downloads} heroReady={heroReady} />} />
           <Route path="/install" element={<Install />} />
+          {FEATURE_PAGES.map((feature) => (
+            <Route
+              key={feature.slug}
+              path={feature.path}
+              element={<FeaturePage feature={feature} />}
+            />
+          ))}
           <Route
             path="/windows"
             element={
