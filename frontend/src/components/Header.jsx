@@ -269,7 +269,7 @@ const STYLES = `
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .site-header-inner {
     grid-template-columns: 1fr auto;
     padding: 0.4rem 0.5rem 0.4rem 0.9rem;

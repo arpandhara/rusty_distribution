@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import PillButton from './PillButton.jsx';
 
 const GITHUB_URL = 'https://github.com/DeepArnav1102/rusty';
-const LICENSE_URL = 'https://github.com/DeepArnav1102/rusty/blob/main/LICENSE';
+const LICENSE_URL = 'https://github.com/DeepArnav1102/rusty/blob/master/LICENSE';
 
 export default function Footer() {
   return (

@@ -6,7 +6,7 @@ import CodeBlock from '../components/CodeBlock.jsx';
 import PillButton from '../components/PillButton.jsx';
 import Reveal, { ClipReveal, EXPO_EASE } from '../components/Reveal.jsx';
 
-const LICENSE_URL = 'https://github.com/DeepArnav1102/rusty/blob/main/LICENSE';
+const LICENSE_URL = 'https://github.com/DeepArnav1102/rusty/blob/master/LICENSE';
 
 const BUILD_FROM_SOURCE = `git clone https://github.com/DeepArnav1102/rusty.git
 cd rusty

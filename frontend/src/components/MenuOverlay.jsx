@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CURTAIN_EASE, EXPO_EASE } from './Reveal.jsx';
 
 const GITHUB_URL = 'https://github.com/DeepArnav1102/rusty';
-const LICENSE_URL = 'https://github.com/DeepArnav1102/rusty/blob/main/LICENSE';
+const LICENSE_URL = 'https://github.com/DeepArnav1102/rusty/blob/master/LICENSE';
 
 const MENU_ITEMS = [
   { label: 'Home', to: '/', num: '01' },

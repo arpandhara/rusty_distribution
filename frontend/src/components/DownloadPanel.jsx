@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import PillButton from './PillButton.jsx';
 import { copyToClipboard } from './CodeBlock.jsx';
 
-const LICENSE_URL = 'https://github.com/DeepArnav1102/rusty/blob/main/LICENSE';
+const LICENSE_URL = 'https://github.com/DeepArnav1102/rusty/blob/master/LICENSE';
 
 function formatBytes(bytes) {
   if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes < 0) {

@@ -6,7 +6,7 @@ import CodeBlock from '../components/CodeBlock.jsx';
 import PillButton from '../components/PillButton.jsx';
 import Reveal, { ClipReveal, EXPO_EASE } from '../components/Reveal.jsx';
 
-const LICENSE_URL = 'https://github.com/DeepArnav1102/rusty/blob/main/LICENSE';
+const LICENSE_URL = 'https://github.com/DeepArnav1102/rusty/blob/master/LICENSE';
 
 const BUILD_FROM_SOURCE = `git clone https://github.com/DeepArnav1102/rusty.git
 cd rusty
@@ -18,10 +18,10 @@ const FAQS = [
     question: '"rusty" is not recognized as an internal or external command',
     answer: (
       <>
-        Confirm that <code>C:\Tools\rusty</code> (the folder containing{' '}
-        <code>rusty.exe</code>) is listed in your user or system <strong>Path</strong>{' '}
-        under Environment Variables. Close your terminal window and open a new one so it
-        reads the updated Path.
+        Ensure <strong>Add Rusty to my PATH</strong> was selected during setup
+        (or add the install folder to your user or system <strong>Path</strong>{' '}
+        under Environment Variables). Close your terminal window and open a new
+        one so it reads the updated Path.
       </>
     ),
   },

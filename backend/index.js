@@ -33,11 +33,18 @@ const logger = {
 
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1);
 
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();
+});
+
+app.get('/health', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ status: 'ok' });
 });
 
 app.get('/api/downloads', async (req, res) => {
@@ -67,7 +74,17 @@ app.use('/download', (req, res) => {
 });
 
 if (fs.existsSync(FRONTEND_DIST_DIR)) {
-  app.use(express.static(FRONTEND_DIST_DIR));
+  app.use(
+    express.static(FRONTEND_DIST_DIR, {
+      setHeaders(res, filePath) {
+        if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        } else if (path.basename(filePath) === 'index.html') {
+          res.setHeader('Cache-Control', 'no-cache');
+        }
+      },
+    })
+  );
 
   // Express 5 compatible SPA fallback (do not use app.get('*'))
   app.use((req, res, next) => {
@@ -79,6 +96,7 @@ if (fs.existsSync(FRONTEND_DIST_DIR)) {
       res.status(404).end();
       return;
     }
+    res.setHeader('Cache-Control', 'no-cache');
     res.sendFile(path.join(FRONTEND_DIST_DIR, 'index.html'));
   });
 }
@@ -113,3 +131,11 @@ server.on('error', (err) => {
   }
   process.exit(1);
 });
+
+for (const signal of ['SIGTERM', 'SIGINT']) {
+  process.on(signal, () => {
+    logger.info(`Received ${signal}, shutting down gracefully...`);
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(1), 10_000).unref();
+  });
+}
